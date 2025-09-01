@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<%- include('./parciais/head.ejs', { titulo: titulo }) %>
+<body>
+<%- include('./parciais/nav.ejs') %>
+
+<h1>Lista de Posts</h1>
+
+<% if (posts.length > 0) { %>
+    <% posts.forEach(function(post) { %>
+        <h2><%= post.titulo %></h2>
+        <p><%= post.conteudo %></p>
+        <small>Criado em: <%= post.created_at.toLocaleString() %></small>
+        <hr>
+    <% }); %>
+<% } else { %>
+    <p>Nenhum post cadastrado.</p>
+<% } %>
+
+<a href="/blog/criar">Criar novo post</a>
+
+<%- include('./parciais/footer.ejs') %>
+</body>
+</html>
